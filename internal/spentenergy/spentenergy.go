@@ -15,19 +15,19 @@ const (
 
 func WalkingSpentCalories(steps int, weight, height float64, duration time.Duration) (float64, error) {
 	if steps <= 0 {
-		return 0, fmt.Errorf("number of steps must be greater than 0, got %v", steps)
+		return 0, fmt.Errorf("number of steps must be greater than 0, got '%v'", steps)
 	}
 
 	if weight <= 0 {
-		return 0, fmt.Errorf("weight must be greater than 0, got %v", steps)
+		return 0, fmt.Errorf("weight must be greater than 0, got '%v'", steps)
 	}
 
 	if height <= 0 {
-		return 0, fmt.Errorf("height must be greater than 0, got %v", steps)
+		return 0, fmt.Errorf("height must be greater than 0, got '%v'", steps)
 	}
 
 	if duration <= 0 {
-		return 0, fmt.Errorf("duration must be greater than 0, got %v", steps)
+		return 0, fmt.Errorf("duration must be greater than 0, got '%v'", steps)
 	}
 
 	return walkingCaloriesCoefficient * weight * MeanSpeed(steps, height, duration) * duration.Minutes() / minInH, nil
@@ -35,19 +35,19 @@ func WalkingSpentCalories(steps int, weight, height float64, duration time.Durat
 
 func RunningSpentCalories(steps int, weight, height float64, duration time.Duration) (float64, error) {
 	if steps <= 0 {
-		return 0, fmt.Errorf("number of steps must be greater than 0, got %v", steps)
+		return 0, fmt.Errorf("number of steps must be greater than 0, got '%v'", steps)
 	}
 
 	if weight <= 0 {
-		return 0, fmt.Errorf("weight must be greater than 0, got %v", steps)
+		return 0, fmt.Errorf("weight must be greater than 0, got '%v'", steps)
 	}
 
 	if height <= 0 {
-		return 0, fmt.Errorf("height must be greater than 0, got %v", steps)
+		return 0, fmt.Errorf("height must be greater than 0, got '%v'", steps)
 	}
 
 	if duration <= 0 {
-		return 0, fmt.Errorf("duration must be greater than 0, got %v", steps)
+		return 0, fmt.Errorf("duration must be greater than 0, got '%v'", steps)
 	}
 
 	return weight * MeanSpeed(steps, height, duration) * duration.Minutes() / minInH, nil

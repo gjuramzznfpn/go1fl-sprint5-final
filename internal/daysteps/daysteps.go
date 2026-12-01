@@ -20,7 +20,7 @@ func (ds *DaySteps) Parse(datastring string) (err error) {
 	tokens := strings.Split(datastring, ",")
 
 	if len(tokens) != 2 {
-		return fmt.Errorf("datastring must be 2 comma separated values, got %v", datastring)
+		return fmt.Errorf("datastring must be 2 comma separated values, got '%v'", datastring)
 	}
 
 	steps, err := strconv.Atoi(tokens[0])
@@ -30,7 +30,7 @@ func (ds *DaySteps) Parse(datastring string) (err error) {
 	}
 
 	if steps <= 0 {
-		return fmt.Errorf("number of steps must be greater than 0, got %v", steps)
+		return fmt.Errorf("number of steps must be greater than 0, got '%v'", steps)
 	}
 
 	duration, err := time.ParseDuration(tokens[1])
@@ -40,7 +40,7 @@ func (ds *DaySteps) Parse(datastring string) (err error) {
 	}
 
 	if duration <= 0 {
-		return fmt.Errorf("duration must be greater than 0, got %v", duration)
+		return fmt.Errorf("duration must be greater than 0, got '%v'", duration)
 	}
 
 	ds.Steps = steps

@@ -23,7 +23,7 @@ func (t *Training) Parse(datastring string) (err error) {
 	tokens := strings.Split(datastring, ",")
 
 	if len(tokens) != 3 {
-		return fmt.Errorf("datastring must be 3 comma separated values, got %v", datastring)
+		return fmt.Errorf("datastring must be 3 comma separated values, got '%v'", datastring)
 	}
 
 	steps, err := strconv.Atoi(tokens[0])
@@ -33,7 +33,7 @@ func (t *Training) Parse(datastring string) (err error) {
 	}
 
 	if steps <= 0 {
-		return fmt.Errorf("number of steps must be greater than 0, got %v", steps)
+		return fmt.Errorf("number of steps must be greater than 0, got '%v'", steps)
 	}
 
 	duration, err := time.ParseDuration(tokens[2])
@@ -43,7 +43,7 @@ func (t *Training) Parse(datastring string) (err error) {
 	}
 
 	if duration <= 0 {
-		return fmt.Errorf("duration must be greater than 0, got %v", duration)
+		return fmt.Errorf("duration must be greater than 0, got '%v'", duration)
 	}
 
 	t.Steps = steps
